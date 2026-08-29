@@ -82,17 +82,30 @@ nav_order: 2
     margin: 0;
     padding: 0;
   }
-  .post-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 0.5rem;
+  /* Positioned via CSS (not JS-moved into .post-header) so the filter bar
+     sits beside the "publications" title from the first paint, with no
+     post-load DOM move causing a visible jump. */
+  .post {
+    position: relative;
+  }
+  #pub-filter-container {
+    position: absolute;
+    top: 0.25rem;
+    right: 0;
+    margin: 0;
+  }
+  @media (max-width: 700px) {
+    #pub-filter-container {
+      /* Too narrow to share the title's row; drop back into normal flow. */
+      position: static;
+      margin-top: 1rem;
+    }
   }
 </style>
 
 <!-- Bibsearch Feature -->
-<div class="filter-container" id="pub-filter-container" style="display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 1rem;">
+<!-- site.bib_search is off, so this stays empty; guarding it avoids reserving flex:1 space for nothing -->
+<div class="filter-container" id="pub-filter-container" style="display: flex; gap: 0.75rem; align-items: flex-start;">
   {% if site.bib_search %}
     <div style="flex: 1;">
       {% include bib_search.liquid %}
@@ -206,13 +219,6 @@ nav_order: 2
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  const postHeader = document.querySelector('.post-header');
-  const filterContainer = document.getElementById('pub-filter-container');
-  if (postHeader && filterContainer) {
-    filterContainer.style.marginBottom = '0';
-    postHeader.appendChild(filterContainer);
-  }
-
   const toggleBtn = document.getElementById('toggle-filters');
   const filterCheckboxes = document.getElementById('filter-checkboxes');
   const checkboxes = document.querySelectorAll('.conference-filter');
