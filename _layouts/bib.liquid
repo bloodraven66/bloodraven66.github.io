@@ -254,10 +254,15 @@
         </div>
       {% endif %}
       
-      <!-- arXiv link -->
-      {% if entry.arxiv %}
-        <div style="margin-left: 1rem; flex-shrink: 0;">
-          <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button" style="white-space: nowrap; border: 1px solid var(--global-divider-color); background-color: var(--global-bg-color);">arXiv</a>
+      <!-- Contribution toggle and arXiv link -->
+      {% if entry.arxiv or entry.contribution != blank %}
+        <div style="margin-left: 1rem; flex-shrink: 0; display: flex; align-items: center; gap: 0.4rem;">
+          {% if entry.contribution != blank %}
+            <a class="contribution btn btn-sm z-depth-0" role="button" style="white-space: nowrap; border: 1px solid var(--global-divider-color); background-color: var(--global-bg-color); color: var(--global-text-color);">My contribution</a>
+          {% endif %}
+          {% if entry.arxiv %}
+            <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button" style="white-space: nowrap; border: 1px solid var(--global-divider-color); background-color: var(--global-bg-color);">arXiv</a>
+          {% endif %}
         </div>
       {% endif %}
     </div>
@@ -376,6 +381,13 @@
       <!-- Hidden abstract block -->
       <div class="abstract hidden">
         <p>{{ entry.abstract }}</p>
+      </div>
+    {% endif %}
+
+    {% if entry.contribution != blank %}
+      <!-- Hidden contribution block -->
+      <div class="contribution hidden">
+        <p>{{ entry.contribution }}</p>
       </div>
     {% endif %}
 

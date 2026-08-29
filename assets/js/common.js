@@ -1,19 +1,28 @@
 $(document).ready(function () {
   // add toggle functionality to abstract, award and bibtex buttons
   $("a.abstract").click(function () {
-    $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".abstract.hidden").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".award.hidden.open").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".bibtex.hidden.open").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".contribution.hidden.open").toggleClass("open");
   });
   $("a.award").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".abstract.hidden.open").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".award.hidden").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".bibtex.hidden.open").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".contribution.hidden.open").toggleClass("open");
   });
   $("a.bibtex").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".abstract.hidden.open").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".award.hidden.open").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".bibtex.hidden").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".contribution.hidden.open").toggleClass("open");
+  });
+  $("a.contribution").click(function () {
+    $(this).closest(".col-sm-12").find(".abstract.hidden.open").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".award.hidden.open").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".bibtex.hidden.open").toggleClass("open");
+    $(this).closest(".col-sm-12").find(".contribution.hidden").toggleClass("open");
   });
   $("a").removeClass("waves-effect waves-light");
 
