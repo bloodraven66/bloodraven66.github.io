@@ -82,13 +82,22 @@ nav_order: 2
     margin: 0;
     padding: 0;
   }
+  .post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
 </style>
 
 <!-- Bibsearch Feature -->
-<div class="filter-container" style="display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 2rem;">
-  <div style="flex: 1;">
-    {% include bib_search.liquid %}
-  </div>
+<div class="filter-container" id="pub-filter-container" style="display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 1rem;">
+  {% if site.bib_search %}
+    <div style="flex: 1;">
+      {% include bib_search.liquid %}
+    </div>
+  {% endif %}
 
   <div class="keyword-filters" style="flex: 0 0 auto; position: relative;">
     <button id="toggle-keyword-filters" class="pub-filter-btn">
@@ -197,6 +206,13 @@ nav_order: 2
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+  const postHeader = document.querySelector('.post-header');
+  const filterContainer = document.getElementById('pub-filter-container');
+  if (postHeader && filterContainer) {
+    filterContainer.style.marginBottom = '0';
+    postHeader.appendChild(filterContainer);
+  }
+
   const toggleBtn = document.getElementById('toggle-filters');
   const filterCheckboxes = document.getElementById('filter-checkboxes');
   const checkboxes = document.querySelectorAll('.conference-filter');
