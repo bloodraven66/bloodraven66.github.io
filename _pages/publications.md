@@ -193,6 +193,10 @@ nav_order: 2
           <label class="form-check-label" for="filter-neurips">NeurIPS</label>
         </div>
         <div class="form-check">
+          <input class="form-check-input conference-filter" type="checkbox" value="SLT" id="filter-slt" checked>
+          <label class="form-check-label" for="filter-slt">SLT</label>
+        </div>
+        <div class="form-check">
           <input class="form-check-input conference-filter" type="checkbox" value="Interspeech" id="filter-interspeech" checked>
           <label class="form-check-label" for="filter-interspeech">Interspeech</label>
         </div>
